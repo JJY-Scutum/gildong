@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>길동이의 코딩 일기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="site-title">길동이의 코딩 일기</h1>
+      <nav class="nav">
+        <a href="#home" class="nav-link active" data-section="home">홈</a>
+        <a href="#write" class="nav-link" data-section="write">일기쓰기</a>
+        <a href="#list" class="nav-link" data-section="list">목록</a>
+      </nav>
+      <div class="header-controls">
+        <div class="font-controls">
+          <button type="button" id="font-decrease" aria-label="글자 작게">A-</button>
+          <button type="button" id="font-increase" aria-label="글자 크게">A+</button>
+        </div>
+        <button type="button" id="dark-mode-toggle" aria-label="다크모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 홈 -->
+    <section id="home" class="section section-active">
+      <div class="card">
+        <h2>안녕하세요, 길동이입니다!</h2>
+        <p>이곳은 코딩을 배우며 기록하는 나만의 일기 공간입니다.</p>
+        <p>상단 메뉴에서 <strong>일기쓰기</strong>로 오늘의 기록을 남기거나, <strong>목록</strong>에서 지난 일기를 확인할 수 있습니다.</p>
+        <p class="home-stats">저장된 일기: <span id="diary-count">0</span>개</p>
+      </div>
+    </section>
+
+    <!-- 일기쓰기 -->
+    <section id="write" class="section">
+      <div class="card">
+        <h2>일기 쓰기</h2>
+        <form id="diary-form" class="diary-form">
+          <div class="form-group">
+            <label for="diary-title">제목</label>
+            <input type="text" id="diary-title" name="title" placeholder="오늘의 제목을 입력하세요" required>
+          </div>
+          <div class="form-group">
+            <label for="diary-date">날짜</label>
+            <input type="date" id="diary-date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="diary-content">내용</label>
+            <textarea id="diary-content" name="content" rows="10" placeholder="오늘 배운 것, 느낀 점을 자유롭게 적어보세요." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">저장하기</button>
+            <button type="reset" class="btn btn-secondary">초기화</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 목록 -->
+    <section id="list" class="section">
+      <div class="card">
+        <h2>일기 목록</h2>
+        <p id="list-empty" class="empty-message">아직 저장된 일기가 없습니다. 일기쓰기에서 첫 일기를 남겨보세요!</p>
+        <ul id="diary-list" class="diary-list"></ul>
+      </div>
+
+      <div id="diary-detail" class="card diary-detail hidden">
+        <div class="detail-header">
+          <h2 id="detail-title"></h2>
+          <button type="button" id="detail-close" class="btn btn-secondary">닫기</button>
+        </div>
+        <p id="detail-date" class="detail-date"></p>
+        <div id="detail-content" class="detail-content"></div>
+        <button type="button" id="detail-delete" class="btn btn-danger">삭제하기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>길동이의 코딩 일기 &copy; 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
